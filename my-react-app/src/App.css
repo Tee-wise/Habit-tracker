@@ -1,0 +1,330 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #ffffff;
+  padding: 30px 20px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.logo {
+  font-size: 25px;
+  color: #21865b;
+  margin: 0 0 40px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #555555;
+  padding: 13px 15px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #e7f5ed;
+  color: #21865b;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 40px;
+}
+
+.dashboard-header {
+  margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+  font-size: 30px;
+  margin: 0 0 10px;
+  color: #222222;
+}
+
+.dashboard-header p {
+  color: #777777;
+  font-size: 15px;
+}
+
+/* Progress and habits sections */
+.progress-section,
+.habits-section {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border: 1px solid #eeeeee;
+}
+
+.progress-section h2,
+.habits-section h2 {
+  font-size: 20px;
+  margin: 0 0 15px;
+  color: #222222;
+}
+
+.progress-section p,
+.habits-section p {
+  color: #777777;
+  font-size: 15px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 25px 18px;
+  }
+}
+/* Add Habit Form */
+.habit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #f9fbfa;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0 30px;
+  border: 1px solid #e5e7eb;
+}
+
+.habit-form h3 {
+  margin: 0 0 5px;
+  color: #252525;
+}
+
+.habit-form input,
+.habit-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #ffffff;
+  outline: none;
+}
+
+.habit-form input:focus,
+.habit-form select:focus {
+  border-color: #21865b;
+}
+
+.habit-form button {
+  padding: 13px;
+  background: #21865b;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.habit-form button:hover {
+  background: #176b47;
+}
+
+.habit-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Habit Cards */
+.habit-item {
+  background: #ffffff;
+  padding: 20px;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.habit-item h3 {
+  margin: 0 0 10px;
+  color: #252525;
+}
+
+.habit-item p {
+  color: #777777;
+  margin-bottom: 10px;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.habit-actions button {
+  padding: 9px 18px;
+  background: #21865b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+.habit-actions button:hover {
+  background: #176b47;
+}
+/* Delete Button */
+.habit-actions .delete-button {
+  background: #dc3545;
+  color: #ffffff;
+}
+
+.habit-actions .delete-button:hover {
+  background: #b02a37;
+}
+/* Mark as Completed Button */
+.habit-actions .complete-button {
+  background: #21865b;
+  color: #ffffff;
+}
+
+.habit-actions .complete-button:hover {
+  background: #176b47;
+}
+
+.habit-actions .complete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.progress-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 25px 0 30px;
+}
+
+.progress-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.progress-card h3 {
+  color: #777777;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.progress-card p {
+  color: #21865b;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Responsive Progress Cards */
+@media (max-width: 900px) {
+  .progress-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .progress-summary {
+    grid-template-columns: 1fr;
+  }
+}
+/* Daily Progress Bar */
+.daily-progress {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #eeeeee;
+  margin-bottom: 30px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.progress-heading h3 {
+  margin: 0;
+  color: #252525;
+  font-size: 16px;
+}
+
+.progress-heading span {
+  color: #21865b;
+  font-weight: bold;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #21865b;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+/* Habit Completion History */
+.habit-history {
+  margin-top: 15px;
+  padding: 12px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.habit-history h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.habit-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.habit-history li {
+  padding: 6px 0;
+  font-size: 13px;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.habit-history li:last-child {
+  border-bottom: none;
+}
+
+.habit-history p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}

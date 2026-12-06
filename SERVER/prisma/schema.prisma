@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String?
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  habits    Habit[]
+}
+
+model Habit {
+  id          Int               @id @default(autoincrement())
+  name        String
+  description String?
+  frequency   String            @default("daily")
+  createdAt   DateTime          @default(now())
+
+  userId      Int
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  completions HabitCompletion[]
+}
+
+model HabitCompletion {
+  id          Int      @id @default(autoincrement())
+  completedAt DateTime @default(now())
+
+  habitId     Int
+  habit       Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+}
